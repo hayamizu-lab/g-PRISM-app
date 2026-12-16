@@ -2,7 +2,7 @@
 
 **g-PRISM** (*Gene expression dynamics modeling along the PRIncipal trajectory of Stem cell Maturation*) is an interactive GUI and command-line toolkit for analyzing gene expression dynamics during the maturation of lineage-committed cells. 
 
-Starting from bulk or single-cell RNA-seq data of maturing cells, g-PRISM determines a maturation pseudotime axis via standardized PCA, fits polynomial kinetic curves for individual genes with statistically principled model selection, and summarizes the transcriptome-wise dynamics on a 2D feature space called the "Global Dynamics Map" with interactive 9-class pattern classification.
+Starting from bulk or single-cell RNA-seq data of maturing cells, g-PRISM determines a maturation pseudotime axis via standardized PCA, fits polynomial kinetic curves for individual genes with statistically principled model selection, and summarizes the transcriptome-wide dynamics on a 2D feature space called the "Global Dynamics Map" with interactive 9-class pattern classification.
 
 In addition to the desktop GUI app (`g-prism`), g-PRISM provides two command-line utilities:
 - `g-prism-qc-recode-10x` — Preprocesses raw 10x Genomics Cell Ranger scRNA-seq count matrices into `.h5ad` or `.pickle` format ready for g-PRISM. (Scanpy quality control + RECODE denoising)

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "g-prism"
 version = "0.1.0"
-description = "Interactive GUI and CLI toolkit for modeling gene expression kinetics along a principal maturation trajectory"
+description = "g-PRISM (Gene expression dynamics modeling along the PRIncipal trajectory of Stem cell Maturation): an interactive GUI and command-line toolkit for analyzing gene expression dynamics during the maturation of lineage-committed cells."
 readme = "README.md"
 license = "MIT"
 authors = [

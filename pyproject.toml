@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "g-prism"
+version = "0.1.0"
+description = "Interactive GUI and CLI toolkit for modeling gene expression kinetics along a principal maturation trajectory"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Momoko Hayamizu", email = "hayamizu@waseda.jp" },
+]
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.5.0",
+    "anndata>=0.10",
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "scikit-learn>=1.4.0",
+    "psutil>=5.9.0",
+    "adjustText>=0.8",
+]
+
+[project.optional-dependencies]
+preprocess = [
+    "scanpy>=1.10",
+    "screcode>=2.2",
+]
+
+[project.scripts]
+g-prism = "gprism.gui.app:main"
+g-prism-batch = "gprism.cli.tab2batch:main"
+g-prism-qc-recode-10x = "gprism.cli.qc_recode_10x:main"
+
+[project.urls]
+Homepage = "https://github.com/hayamizu-lab/g-PRISM-app"
+Repository = "https://github.com/hayamizu-lab/g-PRISM-app"
+"Interactive Results Browser" = "https://g-prism.hayamizu-lab.jp/"
+"Paper Reproduction" = "https://github.com/hayamizu-lab/g-PRISM-paper"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gprism = ["resources/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true

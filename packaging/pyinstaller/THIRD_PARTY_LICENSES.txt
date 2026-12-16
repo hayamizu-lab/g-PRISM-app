@@ -1,0 +1,69 @@
+Third-Party Licenses
+====================
+
+This notice accompanies the standalone macOS application bundle g-PRISM.app.
+
+
+1. g-PRISM
+----------
+
+g-PRISM itself is released under the MIT License.
+Copyright (c) 2026 Momoko Hayamizu.
+
+The full MIT License text is included in this distribution as:
+
+    LICENSES/LICENSE-MIT.txt
+
+
+2. PySide6, shiboken6, and Qt (GNU LGPL v3)
+-------------------------------------------
+
+The standalone g-PRISM.app dynamically links against the GUI framework
+PySide6, the binding library shiboken6, and the corresponding Qt
+libraries. These components are licensed under the GNU Lesser General
+Public License version 3 (LGPL v3).
+
+Corresponding source code for these LGPL-licensed libraries is available
+from the upstream projects:
+
+    PySide6 / shiboken6
+        https://code.qt.io/cgit/pyside/pyside-setup.git
+        https://pypi.org/project/PySide6/
+
+    Qt
+        https://code.qt.io/
+        https://download.qt.io/official_releases/qt/
+
+The GNU LGPL v3 license text is included as:
+
+    LICENSES/LICENSE-LGPL-3.0.txt
+
+LGPL v3 incorporates the terms of the GNU General Public License
+version 3, which is included as:
+
+    LICENSES/LICENSE-GPL-3.0.txt
+
+Because these libraries are included in dynamically linked form, you
+may replace the bundled PySide6, shiboken6, and Qt dynamic libraries
+inside g-PRISM.app (typically under Contents/Frameworks/) with
+compatible LGPL-licensed versions, in accordance with LGPL v3
+section 4.
+
+
+3. Other third-party packages (BSD / MIT and similar)
+-----------------------------------------------------
+
+The application also includes scientific Python packages distributed
+under permissive BSD- or MIT-style licenses, including but not limited
+to:
+
+    NumPy          BSD
+    SciPy          BSD
+    Matplotlib     matplotlib license (PSF-based)
+    scikit-learn   BSD
+    pandas         BSD
+    AnnData        BSD
+    adjustText     MIT
+
+License texts for these packages are provided by the respective
+upstream projects.

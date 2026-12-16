@@ -1,16 +1,29 @@
 # g-PRISM
 
-**g-PRISM** (*Gene expression dynamics modeling along the PRIncipal trajectory of Stem cell Maturation*) is an interactive GUI and command-line toolkit for modeling gene expression kinetics along a principal maturation trajectory from time-course bulk or single-cell RNA-seq data.
+**g-PRISM** (*Gene expression dynamics modeling along the PRIncipal trajectory of Stem cell Maturation*) is an interactive GUI and command-line toolkit for analyzing gene expression dynamics during the maturation of lineage-committed cells. 
 
-Starting from a count matrix of stem cell-derived maturing cells, g-PRISM determines a 1D maturation pseudotime axis via standardized PCA, fits polynomial kinetic curves for individual genes with principled model selection, and summarizes transcriptome-wide kinetic trends on a 2D **Global Dynamics Map** with interactive 9-class pattern classification.
+Starting from bulk or single-cell RNA-seq data of maturing cells, g-PRISM determines a maturation pseudotime axis via standardized PCA, fits polynomial kinetic curves for individual genes with statistically principled model selection, and summarizes the transcriptome-wise dynamics on a 2D feature space called the "Global Dynamics Map" with interactive 9-class pattern classification.
 
-In addition to the desktop GUI (`g-prism`), g-PRISM provides two command-line utilities:
-- **`g-prism-qc-recode-10x`** — Preprocesses raw 10x Genomics Cell Ranger scRNA-seq count matrices (Scanpy quality control + RECODE denoising) into `.h5ad` or `.pickle` format ready for g-PRISM.
-- **`g-prism-batch`** — Fits polynomial kinetic curves and exports summary tables and plots across all genes (or a user-specified gene list) from the command line.
+In addition to the desktop GUI app (`g-prism`), g-PRISM provides two command-line utilities:
+- `g-prism-qc-recode-10x` — Preprocesses raw 10x Genomics Cell Ranger scRNA-seq count matrices into `.h5ad` or `.pickle` format ready for g-PRISM. (Scanpy quality control + RECODE denoising)
+- `g-prism-batch` — Performs individual kinetics modeling from the command line.
 
-![g-PRISM desktop GUI overview](images/gui_overview.png)
+### Citation
+
+If you use g-PRISM in your research, please cite:
+
+> Takumu Maehashi, Yukino Kawai, Si Jing Chen, Yasuo Harada, Takuya Yamamoto, Naoya Takayama, Koji Eto, and Momoko Hayamizu
+> "Characterizing transcriptome dynamics during human iPSC-derived megakaryocyte maturation with g-PRISM: a simple and versatile framework"
+> (Preprint: forthcoming on bioRxiv.)
+
+### Supported Formats
+
+- **Inputs:** CSV / TSV (default layout: rows = cells/samples, columns = genes; transposed layout selectable in GUI), pandas DataFrame `.pickle`, and AnnData `.h5ad` (`adata.X`).
+  *For raw 10x Genomics Cell Ranger `filtered_feature_bc_matrix` directories, run `g-prism-qc-recode-10x` first to produce a denoised `.h5ad` or `.pickle` file.*
+- **Outputs (via the Export tab in GUI):** Timestamped output directories containing PNG figures, CSV result tables (PC1 coordinates, per-gene polynomial fits, or all-gene Global Dynamics metrics and 9-class labels), preprocessed matrices, and plain-text settings/result summaries.
 
 ---
+
 
 ## Installation
 
@@ -20,7 +33,7 @@ macOS users on Apple Silicon can download `g-PRISM-<version>-macos-arm64.zip` fr
 
 This zip is the desktop GUI only. To use the command-line tools (`g-prism-batch`, `g-prism-qc-recode-10x`), install from source as described below.
 
-### Install from source
+### Install from source (For Python Users)
 
 **Requirements:** Python 3.10 or later (tested on macOS Apple Silicon; cross-platform via PySide6).
 
@@ -39,13 +52,15 @@ pip install -e .
 pip install -e ".[preprocess]"
 ```
 
-### Launching the GUI
+To launch the GUI, run:
 
 ```bash
 g-prism
 ```
 
 > If the `g-prism` command is not found on your `PATH`, verify that the virtual environment is activated or run `python -m gprism.gui.app`.
+
+![g-PRISM desktop GUI overview](images/gui_overview.png)
 
 ---
 
@@ -65,11 +80,7 @@ Once **Tab 0** and **Tab 1** are completed and the PC1 pseudotime direction is c
 - **Tab 3 — Global Dynamics Map & 9-Class Gene Classification**
   Fits a quadratic curve $f_j(x) = a_j x^2 + b_j x + c_j$ to every gene $j$, projects each gene $j$ onto the 2D parameter plane of **average rate of change** $\overline{f'_j}$ versus **acceleration** $a_j$, and classifies all genes into 9 kinetic trend classes using interactive thresholds on the IQR-scaled distance from the origin and the shape ratio $|a_j / \overline{f'_j}|$.
 
-### Supported Formats
 
-- **Inputs:** CSV / TSV (default layout: rows = cells/samples, columns = genes; transposed layout selectable in GUI), pandas DataFrame `.pickle`, and AnnData `.h5ad` (`adata.X`).
-  *For raw 10x Genomics Cell Ranger `filtered_feature_bc_matrix` directories, run `g-prism-qc-recode-10x` first to produce a denoised `.h5ad` or `.pickle` file.*
-- **Exports (via the Export tab):** Timestamped output directories containing publication-ready PNG figures, CSV result tables (PC1 coordinates, per-gene polynomial fits, or all-gene Global Dynamics metrics and 9-class labels), preprocessed matrices, and plain-text settings/result summaries.
 
 ---
 
@@ -107,15 +118,6 @@ g-PRISM/
     ├── cli/                        # CLI entry points (tab2batch, qc_recode_10x)
     └── gui/                        # PySide6 desktop GUI (app, controllers, widgets, workers)
 ```
-
----
-
-## Citation
-
-If you use g-PRISM in your research, please cite:
-
-> Takumu Maehashi, Yukino Kawai, Si Jing Chen, Yasuo Harada, Takuya Yamamoto, Naoya Takayama, Koji Eto, and Momoko Hayamizu.
-> *Characterizing transcriptome dynamics during human iPSC-derived megakaryocyte maturation with g-PRISM: a simple and versatile framework.* (Manuscript in preparation; preprint forthcoming on bioRxiv.)
 
 ---
 
